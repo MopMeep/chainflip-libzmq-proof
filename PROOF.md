@@ -59,10 +59,10 @@ Chainflip's Incident Report Part 2 (https://chainflip.io/blog/incident-report-va
 **Verification:**
 - ✅ Chainflip uses libzmq via their rust-zmq fork in engine/p2p
 - ✅ libzmq #3594 (use-after-free) was fixed in 4.3.3 (released Sept 2020)
-- ✅ Chainflip was running a version older than 4.3.3 at time of attack (Nov 2026)
+- ✅ Chainflip was running **libzmq 4.3.2** (confirmed by zeromq-src crate version `0.1.10+4.3.2`)
 - ✅ Chainflip patched to 4.3.4 after the attack
-- ❌ The specific use-after-free (#3594) has NO CVE identifier
-- ⚠️ Chainflip did not state which libzmq version validators ran before the attack
+- ❌ PR #3594 has NO CVE identifier — no separate GitHub issue exists; only the PR
+- ❌ No public exploit PoC for #3594 exists on GitHub
 
 ## 5. Attack Timeline (from Chainflip reports)
 
@@ -79,12 +79,28 @@ Chainflip's Incident Report Part 2 (https://chainflip.io/blog/incident-report-va
 
 **Total stolen: ~$12.6M** (133.34 BTC + 520.22 ETH + 3.25M USDC + 758,141 USDT)
 
-## 6. Conclusion
+## 6. Exploit PoC Availability on GitHub
 
-Chainflip's claims are **substantiated but with caveats**:
+**No public exploit PoC exists for PR #3594 (stream_engine use-after-free).**
 
-1. **libzmq was the attack vector** — confirmed by Chainflip's own incident reports
-2. **The use-after-free (#3594) was fixed in libzmq 4.3.3** — confirmed by libzmq release notes
-3. **Chainflip was running outdated libzmq** — they patched to 4.3.4 after the attack
-4. **No CVE for #3594** — Chainflip did not provide a CVE; none exists for this specific issue
-5. **The State Chain / Substrate code was not at fault** — Chainflip explicitly states no flaws in vault contracts, threshold signatures, or State Chain logic
+Extensive GitHub code and repository searches confirm:
+
+| Search Type | Query | Result |
+|-------------|-------|--------|
+| Code search | "stream_engine use after free" | Only NEWS files referencing the fix, no exploit code |
+| Code search | "libzmq use-after-free" | Only Chainflip RCA documentation, no exploit code |
+| Code search | "concurrent heartbeats" | Only unrelated heartbeat code in other projects |
+| Repo search | "libzmq exploit" | No results |
+| Repo search | "zeromq RCE" | No results |
+
+The only public libzmq exploit PoC on GitHub is for a **different vulnerability**:
+
+| Vulnerability | Tracker | CVE | PoC Available? |
+|--------------|---------|-----|----------------|
+| Pointer overflow in v2_decoder_t::size_ready() | Issue #3351 | **CVE-2019-6250** | ✅ Yes - full C++ RCE PoC in the issue by Guido Vranken |
+| stream_engine use-after-free (concurrent heartbeats) | PR #3594 | **None** | ❌ No - no PoC found anywhere |
+
+Issue #3351 (CVE-2019-6250) was fixed in libzmq **4.3.1** (January 2019). Chainflip was running **4.3.2** — past this fix — so they were NOT vulnerable to CVE-2019-6250. They were vulnerable to #3594, for which **no public PoC exists**.
+
+**Conclusion: The Chainflip attacker likely developed their own exploit for the #3594 stream_engine use-after-free, as no public PoC was available.** Chainflip's own incident report Part 2 states they "have not yet confirmed the entire exploit chain with full confidence."
+
