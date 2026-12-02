@@ -37,7 +37,7 @@ Source: https://raw.githubusercontent.com/chainflip-io/chainflip-backend/master/
 | Version | Date | stream_engine UAF (#3594) | Notes |
 |---------|------|--------------------------|-------|
 | 4.3.2 | 2019-07-08 | ❌ Vulnerable | CVE-2019-13132 also present | **Chainflip was running this version** |
-| 4.3.3 | 2020-09-07 | ✅ Fixed | Multiple security fixes including #3594 |
+| 4.3.3 | 2020-09-07 | ✅ Fixed | Multiple security fixes including PR #3594 |
 | 4.3.4 | 2021-01-17 | ✅ Fixed | Additional WS use-after-free fix |
 
 ### Exact version Chainflip was running: **libzmq 4.3.2**
@@ -45,3 +45,11 @@ Source: https://raw.githubusercontent.com/chainflip-io/chainflip-backend/master/
 Chainflip's `zeromq-src` crate version string is `0.1.10+4.3.2`, where `4.3.2` is the bundled libzmq version. This is confirmed in `zeromq-src/Cargo.toml` at tag `chainflip-v0.9.2+2` of their rust-zmq fork.
 
 Source: https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2+2/zeromq-src/Cargo.toml
+Source: https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2+2/zmq-sys/Cargo.toml
+
+### The vulnerability fix: PR #3594 (no separate issue)
+
+- **PR**: https://github.com/zeromq/libzmq/pull/3594 — "stream_engine use after free due to concurrent heartbeats"
+- **No separate GitHub issue exists** — GitHub issues and PRs share the same number space, so #3594 is exclusively a PR
+- Merged July 24, 2019; released in libzmq 4.3.3 (September 7, 2020)
+- **No CVE assigned** — referenced only by PR number in release notes

@@ -35,14 +35,18 @@ Source: https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2
 
 ## 3. The Use-After-Free Vulnerability
 
-libzmq issue #3594: "stream_engine use after free due to concurrent heartbeats"
+libzmq **PR #3594**: "stream_engine use after free due to concurrent heartbeats"
 - PR: https://github.com/zeromq/libzmq/pull/3594
-- Merged: 2019-07-24
-- Released in: libzmq 4.3.3 (2020-09-07)
+- **There is no separate GitHub issue** — on GitHub, issues and PRs share the same number space, so #3594 is exclusively a PR
+- Author: mancasg
+- Merged by: bluca
+- Merged date: July 24, 2019
+- Released in: libzmq 4.3.3 (September 7, 2020)
+- Solution: "Don't allow concurrent heartbeat timers"
 
 This is a **use-after-free** in the stream engine, triggered by concurrent heartbeat processing. A remote peer could exploit this to achieve code execution in the libzmq-using process.
 
-**No CVE was assigned to issue #3594.** The libzmq 4.3.3 release notes list it only as "Fixed #3594" without a CVE or GHSA identifier.
+**No CVE was assigned.** The libzmq 4.3.3 release notes list it only as "Fixed #3594" referencing the PR number — there is no CVE ID and no GHSA security advisory for this specific bug.
 
 ## 4. Chainflip's Claims vs. Reality
 

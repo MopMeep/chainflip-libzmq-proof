@@ -33,11 +33,11 @@ Source: https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2
 
 ## Verification
 
-✅ libzmq 4.3.3 release notes confirm: "Fixed #3594 - fixed stream_engine use after free due to concurrent heartbeats"
+✅ libzmq 4.3.3 release notes confirm: "Fixed #3594 - fixed stream_engine use after free due to concurrent heartbeats" (referencing PR #3594, not a separate issue)
 ✅ Chainflip's Cargo.toml shows they use libzmq via rust-zmq fork
 ✅ Chainflip's zeromq-src crate version `0.1.10+4.3.2` confirms they bundled libzmq 4.3.2
 ✅ Chainflip patched to 4.3.4 after the attack
-❌ Issue #3594 has NO CVE identifier
+❌ PR #3594 has NO CVE identifier — no separate GitHub issue exists either
 ❌ Chainflip did not disclose which libzmq version was running pre-attack (until now)
 
 ## Sources
