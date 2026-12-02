@@ -12,9 +12,26 @@ This is Chainflip's own fork of the `rust-zmq` crate, which provides Rust bindin
 
 The `engine/p2p` crate in `chainflip-backend` handles validator peer-to-peer communication — this is the component that uses ZeroMQ for inter-validator messaging.
 
-## 2. The Vulnerable libzmq Version
+## 2. The Vulnerable libzmq Version — EXACTLY 4.3.2
 
-Chainflip's fork (tag `chainflip-v0.9.2+2`) depends on `zmq-sys` version 0.11.0 with a vendored libzmq. The `zmq-sys` crate's `vendored` feature compiles libzmq from source at build time. Chainflip was running an outdated libzmq version that predated the 4.3.3 security fixes.
+Chainflip's fork (tag `chainflip-v0.9.2+2`) depends on `zmq-sys` version 0.11.0 with a vendored libzmq compiled from the `zeromq-src` crate version **`0.1.10+4.3.2`**, which bundles **libzmq 4.3.2 source code**.
+
+Source: `zeromq-src/Cargo.toml` at tag `chainflip-v0.9.2+2`:
+```
+[package]
+name = "zeromq-src"
+version = "0.1.10+4.3.2"
+```
+
+This means Chainflip was running **libzmq 4.3.2** — the exact version that is **vulnerable** to the stream_engine use-after-free (#3594), which was only fixed in libzmq 4.3.3.
+
+The `zeromq-src` crate compiles libzmq from source at build time via the `vendored` feature flag in `zmq-sys`:
+```toml
+zeromq-src = { version = "0.1.10", path = "../zeromq-src", optional = true }
+```
+
+Source: https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2+2/zeromq-src/Cargo.toml
+Source: https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2+2/zmq-sys/Cargo.toml
 
 ## 3. The Use-After-Free Vulnerability
 

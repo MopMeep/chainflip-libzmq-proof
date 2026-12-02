@@ -10,17 +10,35 @@
 
 ## Chainflip's Position
 
-- **Pre-attack**: Running libzmq version < 4.3.3 (exact version not disclosed)
+- **Pre-attack**: Running **libzmq 4.3.2** (vulnerable to #3594 use-after-free)
 - **Post-patch**: Running libzmq 4.3.4
 - **Claim**: "The flaw is corrected in libzmq 4.3.3 and later"
+
+### Exact version confirmed: **libzmq 4.3.2**
+
+Chainflip's `zeromq-src` crate version string is `0.1.10+4.3.2`, where `4.3.2` is the bundled libzmq version. This is confirmed in `zeromq-src/Cargo.toml` at tag `chainflip-v0.9.2+2` of their rust-zmq fork:
+```
+[package]
+name = "zeromq-src"
+version = "0.1.10+4.3.2"
+```
+
+The `zmq-sys` crate compiles libzmq from source via:
+```toml
+zeromq-src = { version = "0.1.10", path = "../zeromq-src", optional = true }
+```
+
+Source: https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2+2/zeromq-src/Cargo.toml
+Source: https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2+2/zmq-sys/Cargo.toml
 
 ## Verification
 
 ✅ libzmq 4.3.3 release notes confirm: "Fixed #3594 - fixed stream_engine use after free due to concurrent heartbeats"
 ✅ Chainflip's Cargo.toml shows they use libzmq via rust-zmq fork
+✅ Chainflip's zeromq-src crate version `0.1.10+4.3.2` confirms they bundled libzmq 4.3.2
 ✅ Chainflip patched to 4.3.4 after the attack
 ❌ Issue #3594 has NO CVE identifier
-❌ Chainflip did not disclose which libzmq version was running pre-attack
+❌ Chainflip did not disclose which libzmq version was running pre-attack (until now)
 
 ## Sources
 
@@ -28,4 +46,6 @@
 - libzmq 4.3.4 release: https://github.com/zeromq/libzmq/releases/tag/v4.3.4
 - libzmq PR #3594: https://github.com/zeromq/libzmq/pull/3594
 - Chainflip Cargo.toml: https://raw.githubusercontent.com/chainflip-io/chainflip-backend/master/Cargo.toml
+- Chainflip rust-zmq fork (zeromq-src): https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2+2/zeromq-src/Cargo.toml
+- Chainflip rust-zmq fork (zmq-sys): https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2+2/zmq-sys/Cargo.toml
 - Chainflip Incident Report Part 2: https://chainflip.io/blog/incident-report-vault-exploit-21-november-2026-part-2

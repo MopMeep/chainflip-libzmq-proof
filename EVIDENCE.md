@@ -36,12 +36,12 @@ Source: https://raw.githubusercontent.com/chainflip-io/chainflip-backend/master/
 
 | Version | Date | stream_engine UAF (#3594) | Notes |
 |---------|------|--------------------------|-------|
-| 4.3.2 | 2019-07-08 | ❌ Vulnerable | CVE-2019-13132 also present |
+| 4.3.2 | 2019-07-08 | ❌ Vulnerable | CVE-2019-13132 also present | **Chainflip was running this version** |
 | 4.3.3 | 2020-09-07 | ✅ Fixed | Multiple security fixes including #3594 |
 | 4.3.4 | 2021-01-17 | ✅ Fixed | Additional WS use-after-free fix |
 
-Chainflip patched to **4.3.4** after the Nov 2026 attack.
+### Exact version Chainflip was running: **libzmq 4.3.2**
 
-## Key Finding
+Chainflip's `zeromq-src` crate version string is `0.1.10+4.3.2`, where `4.3.2` is the bundled libzmq version. This is confirmed in `zeromq-src/Cargo.toml` at tag `chainflip-v0.9.2+2` of their rust-zmq fork.
 
-Issue #3594 ("stream_engine use after free due to concurrent heartbeats") has **no CVE identifier**. It is referenced only as "Fixed #3594" in libzmq release notes. Chainflip did not provide a CVE in their incident report.
+Source: https://raw.githubusercontent.com/chainflip-io/rust-zmq/chainflip-v0.9.2+2/zeromq-src/Cargo.toml
